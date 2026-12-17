@@ -339,6 +339,16 @@ target_link_libraries(${TARGET}
         QWlroots::QWlroots
 )
 
+# Qt 6.10 起，${Qt6*_PRIVATE_INCLUDE_DIRS} 变量不再由主模块配置填充(其取值来自私有目标，
+# 而私有目标已拆分为独立的 CMake 包，主模块查找时不会加载)，需链接私有目标以获得
+# Qt 私有头文件搜索路径；更早版本该变量仍有效，保持下方原有的处理方式
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
+    target_link_libraries(${TARGET}
+        PRIVATE
+        Qt6::GuiPrivate
+        Qt6::QuickPrivate)
+endif()
+
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 target_include_directories(${TARGET}
