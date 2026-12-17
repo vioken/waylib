@@ -39,7 +39,13 @@
 #include <qpa/qplatformsurface.h>
 #include <qpa/qwindowsysteminterface.h>
 #include <qpa/qplatformoffscreensurface.h>
+// Qt 6.10.3 起 qgenericunixthemes_p.h 移入 QtGui 并更名为 qgenericunixtheme_p.h，
+// 类 QGenericUnixTheme 保持不变；更早版本仍使用原名
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 3)
+#include <private/qgenericunixtheme_p.h>
+#else
 #include <private/qgenericunixthemes_p.h>
+#endif
 
 #ifndef QT_NO_OPENGL
 #include <qpa/qplatformopenglcontext.h>
