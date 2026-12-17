@@ -19,6 +19,13 @@ option(WAYLIB_USE_PERCOMPILE_HEADERS "Use precompile headers to build waylib" OF
 
 set(QT_COMPONENTS Core Gui Quick)
 find_package(Qt6 COMPONENTS ${QT_COMPONENTS} REQUIRED)
+
+# Qt 6.10 起，私有模块目标(如 Qt6::QuickPrivate)拆分为独立的 CMake 包(Qt6QuickPrivateConfig.cmake)，
+# 不再随主模块配置自动创建，需按版本显式查找；
+# 更早版本(含 6.8 基线)该目标仍由主模块自动创建，且不存在独立的私有 CMake 包，无需处理
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
+    find_package(Qt6 REQUIRED COMPONENTS QuickPrivate)
+endif()
 if(WITH_SUBMODULE_QWLROOTS)
     include(${CMAKE_CURRENT_SOURCE_DIR}/qwlroots/cmake/WaylandScannerHelpers.cmake)
     add_subdirectory(qwlroots)
