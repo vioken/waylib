@@ -245,7 +245,15 @@ void WQmlCreatorComponent::create(QSharedPointer<WQmlCreatorDelegateData> data, 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
     auto context = new QQmlContext(qmlContext(this), this);
     context->setContextProperties(m_contextProperties);
+    // Qt 6.12 起 createWithProperties 需要显式传入 CreateBehavior；
+    // Cpp 与旧版 3 参数重载的 C++ 侧创建行为一致（Qt 自身的 create/createWithInitialProperties
+    // 在 6.12 中也使用 Cpp），Qml 行为仅用于 QML 驱动的 QQmlComponent::createObject
+#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
+    data->object = d->createWithProperties(
+        parent, tmp, context, QQmlComponentPrivate::CreateBehavior::Cpp);
+#else
     data->object = d->createWithProperties(parent, tmp, context);
+#endif
     context->setParent(data->object);
 #else
     // The `createWithInitialProperties` provided by QQmlComponent cannot set parent

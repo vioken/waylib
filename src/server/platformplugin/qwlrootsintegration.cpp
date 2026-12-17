@@ -510,7 +510,9 @@ QPlatformTheme *QWlrootsIntegration::createPlatformTheme(const QString &name) co
 QPlatformOffscreenSurface *QWlrootsIntegration::createPlatformOffscreenSurface(QOffscreenSurface *surface) const
 {
     if (QW::OffscreenSurface::check(surface))
-        return new OffscreenSurface(surface);
+        // Qt 6.12 起 QPlatformIntegration::Capability 新增 OffscreenSurface 枚举项，
+        // 会遮蔽 Waylib::Server 命名空间下的同名类，需使用限定名
+        return new Waylib::Server::OffscreenSurface(surface);
 
     return CALL_PROXY(createPlatformOffscreenSurface, surface);
 }
